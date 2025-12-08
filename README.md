@@ -160,12 +160,39 @@ We generated:
 
 ```
 SmartRetailRegressor/
-├── data/              # Raw and processed datasets
-├── notebooks/         # Jupyter notebooks for each stage
-├── src/               # Scripts for paths, utils, model logic
-├── outputs/           # Saved model (.joblib), figures, data
-├── docs/              # Evaluation metrics
-└── requirements.txt   # Full environment dependencies
+├── retail_regressor/  # Source code for data pipelines and models
+│   ├── data.py        # Data downloading, loading, and feature engineering
+│   ├── model.py       # Model definition (Random Forest)
+│   └── paths.py       # Directory path management
+├── scripts/           # Entry points
+│   └── training.py    # CLI for training the model
+├── run/               # Run scripts
+│   └── train.sh       # SLURM-compatible shell script to launch training
+├── data/              # Raw and processed datasets (ignored by git)
+├── outputs/           # Saved models and figures (ignored by git)
+└── requirements.txt   # Project dependencies
+```
+
+## Usage
+
+### Training
+
+You can run the training script directly or via the provided shell script.
+
+#### Using the Shell Script (Recommended)
+
+```bash
+cd run
+bash train.sh
+```
+
+#### Using the CLI
+
+```bash
+python scripts/training.py fit \
+    --data.split_date="2012-04-13" \
+    --model.max_depth=21 \
+    --model.n_estimators=212
 ```
 
 ---

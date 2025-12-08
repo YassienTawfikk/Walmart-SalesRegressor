@@ -1,6 +1,6 @@
 from sklearn.ensemble import RandomForestRegressor
 import joblib
-from src.__00__paths import model_dir
+from retail_regressor.paths import model_dir
 
 
 def return_rf_model(max_depth=21, max_features=1.0, min_samples_leaf=1, min_samples_split=5, n_estimators=212, n_jobs=-1, random_state=42,

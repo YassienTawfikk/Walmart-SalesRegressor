@@ -3,7 +3,7 @@ import pandas as pd
 import numpy as np
 
 # Paths
-from src.__00__paths import curated_data_dir, processed_data_dir, raw_data_dir
+from retail_regressor.paths import curated_data_dir, processed_data_dir, raw_data_dir
 import shutil
 from pathlib import Path
 

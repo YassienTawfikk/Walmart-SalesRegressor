@@ -5,9 +5,9 @@ def get_base_dir():
     """Return the project root by locating the top-level directory containing 'src'."""
     here = Path().resolve()
     for parent in [here] + list(here.parents):
-        if (parent / "src").is_dir():
+        if (parent / "retail_regressor").is_dir():
             return parent
-    raise RuntimeError("Project root not found — 'src/' directory is missing.")
+    raise RuntimeError("Project root not found — 'retail_regressor/' directory is missing.")
 
 
 # Project Base Directory
